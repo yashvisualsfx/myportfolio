@@ -1,0 +1,47 @@
+.scroll-break {
+  position: relative;
+  height: 240vh;
+  background: var(--color-bg);
+}
+
+.scroll-break__sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  padding-inline: var(--edge);
+}
+
+.scroll-break__text {
+  max-width: 56rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 1.4rem + 4vw, 4.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--color-ink-faint);
+}
+
+.scroll-break__word {
+  display: inline-block;
+  margin-right: 0.28em;
+  color: var(--color-ink);
+  will-change: transform, opacity;
+}
+
+.scroll-break--static {
+  height: auto;
+  padding-block: var(--space-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.scroll-break__line {
+  max-width: 40rem;
+}

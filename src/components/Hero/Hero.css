@@ -1,0 +1,197 @@
+.hero {
+  position: relative;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: clip;
+  display: flex;
+  background: var(--color-bg);
+}
+
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 62% 45%, transparent 26%, rgba(var(--color-bg-rgb), 0.5) 74%, var(--color-bg) 100%),
+    linear-gradient(180deg, rgba(var(--color-bg-rgb), 0.4) 0%, transparent 20%, transparent 66%, var(--color-bg) 100%),
+    linear-gradient(100deg, rgba(var(--color-bg-rgb), 0.82) 0%, rgba(var(--color-bg-rgb), 0.5) 34%, transparent 58%);
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-top: var(--nav-h);
+}
+
+.hero__grid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  max-width: 62rem;
+}
+
+.hero__eyebrow {
+  margin-bottom: var(--space-2xs);
+}
+
+.hero__headline {
+  font-size: var(--fs-display);
+  font-weight: 500;
+  color: var(--color-ink);
+  text-shadow: 0 6px 40px rgba(var(--color-bg-rgb), 0.65);
+}
+
+.hero__line {
+  display: inline-block;
+  will-change: transform;
+}
+
+.hero__sub {
+  max-width: 32rem;
+  font-size: var(--fs-body-lg);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--color-ink-dim);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 1.05rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  background: rgba(var(--color-ink-rgb), 0.03);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--color-ink);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+  min-height: 44px;
+}
+
+.btn-primary:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.btn-primary svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--space-lg);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: normal;
+  color: var(--color-ink-dim);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, var(--color-accent), transparent);
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0.3);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.01% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0.3);
+    transform-origin: bottom;
+  }
+}
+
+.hero__vertical-label {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--space-lg);
+  z-index: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: normal;
+  color: var(--color-ink-faint);
+}
+
+@media (max-width: 860px) {
+  .hero__vertical-label {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 100dvh;
+  }
+  .hero__grid {
+    gap: var(--space-sm);
+  }
+  .hero__sub {
+    font-size: 1rem;
+    max-width: 30rem;
+  }
+  .hero__cta {
+    align-self: stretch;
+  }
+  .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero__scroll-cue span:last-child {
+    display: none;
+  }
+  .hero__scroll-cue {
+    bottom: var(--space-md);
+  }
+}
+
+@media (max-height: 640px) and (max-width: 860px) {
+  .hero__scroll-cue {
+    display: none;
+  }
+}
+
+/* Phone: fewer headline line breaks */
+@media (max-width: 640px) {
+  .hero__headline {
+    font-size: clamp(2.5rem, 13vw, 4.5rem);
+    line-height: 1.02;
+  }
+}
+
+/* keep descenders (y, g) from being clipped by the reveal mask */
+.hero__line { padding-bottom: 0.12em; margin-bottom: -0.08em; }

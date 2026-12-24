@@ -1,0 +1,122 @@
+.about {
+  padding-block: var(--space-section);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  grid-template-areas:
+    "statement panel"
+    "side panel";
+  gap: var(--space-xl) var(--space-2xl);
+}
+
+.about__statement {
+  grid-area: statement;
+  font-size: clamp(2.25rem, 1.6rem + 4vw, 5rem);
+  align-self: start;
+}
+
+.about__side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  align-self: end;
+}
+
+.about__bio {
+  font-size: var(--fs-body-lg);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-ink-dim);
+  max-width: 42ch;
+}
+
+.about__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.about__meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-sm);
+  max-width: 32rem;
+}
+
+.about__meta-row dd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--color-ink);
+}
+
+.about__panel {
+  grid-area: panel;
+  position: relative;
+  min-height: 26rem;
+  border-radius: 4px;
+  overflow: clip;
+  background:
+    radial-gradient(120% 100% at 80% 0%, rgba(201, 168, 118, 0.28) 0%, transparent 55%),
+    linear-gradient(200deg, #1c1c1f 0%, #0c0c0d 60%, #050506 120%);
+  border: 1px solid var(--color-border);
+}
+
+.about__panel-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.about__panel-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--color-ink-faint);
+  border-style: solid;
+  border-width: 0;
+}
+.about__panel-corner--tl {
+  top: var(--space-md);
+  left: var(--space-md);
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.about__panel-corner--br {
+  bottom: var(--space-md);
+  right: var(--space-md);
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.about__panel-label {
+  position: absolute;
+  left: var(--space-md);
+  bottom: var(--space-md);
+  color: var(--color-ink-faint);
+}
+
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "statement"
+      "panel"
+      "side";
+  }
+  .about__side {
+    align-self: start;
+  }
+  .about__panel {
+    min-height: 18rem;
+  }
+}

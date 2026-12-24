@@ -1,0 +1,299 @@
+.posters {
+  padding-block: var(--space-section);
+  background: var(--color-bg);
+}
+
+.posters__heading {
+  margin-bottom: var(--space-md);
+  align-items: flex-end;
+}
+
+.posters__title {
+  font-size: var(--fs-h1);
+}
+
+/* ---------- filter chips ---------- */
+.posters__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.posters__chip {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 1.1em;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-dim);
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.posters__chip-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-ink);
+}
+
+.posters__chip.is-active {
+  color: var(--color-bg);
+  border-color: transparent;
+}
+
+.posters__chip-count {
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .posters__chip:not(.is-active):hover {
+    color: var(--color-ink);
+    border-color: var(--color-border-strong);
+  }
+}
+
+/* ---------- bento grid ----------
+   12 tracks; each tile takes `--span` of them at its own true `--ratio`.
+   `align-items: start` is deliberate: tiles are never stretched to the row,
+   so nothing gets cropped — spans are picked (see data/posters.js) so rows
+   come out near-level on their own. */
+.posters__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: start;
+  gap: clamp(0.75rem, 0.5rem + 0.8vw, 1.25rem);
+}
+
+.posters__item {
+  grid-column: span var(--span, 4);
+  display: flex;
+}
+
+.posters__button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio, 3 / 4);
+  border-radius: 6px;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-raised);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.posters__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out), filter 0.7s var(--ease-out);
+}
+
+.posters__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.1) 42%, transparent 68%);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.posters__index {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  color: #f2ede4;
+  mix-blend-mode: difference;
+  opacity: 0.6;
+}
+
+.posters__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: var(--space-sm);
+  color: #f2ede4;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+
+.posters__caption-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.posters__caption .eyebrow {
+  color: rgba(242, 237, 228, 0.7);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .posters__button:hover,
+  .posters__button:focus-visible {
+    border-color: var(--color-border-strong);
+  }
+  .posters__button:hover .posters__image {
+    transform: scale(1.05);
+  }
+  .posters__button:hover .posters__scrim,
+  .posters__button:focus-visible .posters__scrim,
+  .posters__button:hover .posters__caption,
+  .posters__button:focus-visible .posters__caption {
+    opacity: 1;
+  }
+  .posters__button:hover .posters__caption,
+  .posters__button:focus-visible .posters__caption {
+    transform: translateY(0);
+  }
+}
+
+@media (hover: none) {
+  .posters__scrim,
+  .posters__caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- lightbox ---------- */
+.posters__modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 1rem + 3vw, 4.5rem);
+  background: rgba(5, 5, 6, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.posters__modal-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: min(92vw, 900px);
+}
+
+.posters__modal-image {
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 4px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.posters__modal-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: #f2ede4;
+  font-size: var(--fs-small);
+}
+
+.posters__modal-caption .eyebrow {
+  color: rgba(242, 237, 228, 0.6);
+}
+
+.posters__nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 237, 228, 0.25);
+  color: #f2ede4;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.posters__nav--prev {
+  left: clamp(0.5rem, 2vw, 2rem);
+}
+.posters__nav--next {
+  right: clamp(0.5rem, 2vw, 2rem);
+  rotate: 180deg;
+}
+
+.posters__nav:hover {
+  background: rgba(242, 237, 228, 0.12);
+  border-color: rgba(242, 237, 228, 0.5);
+}
+
+.posters__close {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f2ede4;
+  border: 1px solid rgba(242, 237, 228, 0.25);
+  border-radius: 999px;
+  padding: var(--space-2xs) var(--space-md);
+}
+
+/* ---------- responsive: rescale the bento onto fewer tracks ---------- */
+/* Tablet: collapse to 6 tracks — the wide tiles (5, 7, 8) go full-bleed,
+   the portrait tiles (4) pair up two to a row. */
+@media (max-width: 900px) {
+  .posters__grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .posters__item[data-span="4"] {
+    grid-column: span 3;
+  }
+  .posters__item[data-span="5"],
+  .posters__item[data-span="7"],
+  .posters__item[data-span="8"] {
+    grid-column: span 6;
+  }
+}
+
+/* Phone: one tile per row, each at its own aspect */
+@media (max-width: 640px) {
+  .posters__grid {
+    grid-template-columns: 1fr;
+  }
+  .posters__item[data-span="4"],
+  .posters__item[data-span="5"],
+  .posters__item[data-span="7"],
+  .posters__item[data-span="8"] {
+    grid-column: span 1;
+  }
+  .posters__nav {
+    top: auto;
+    bottom: var(--space-md);
+    translate: none;
+  }
+  .posters__nav--prev {
+    left: 25%;
+  }
+  .posters__nav--next {
+    right: 25%;
+  }
+}

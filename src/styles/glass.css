@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
+
+:root {
+  --glass: linear-gradient(135deg, rgba(var(--color-ink-rgb), 0.14), rgba(var(--color-ink-rgb), 0.04) 45%, rgba(var(--color-ink-rgb), 0.09));
+  --glass-edge: inset 0 1px 1px rgba(255,255,255,.55), inset 0 -1px 1px rgba(255,255,255,.15), 0 10px 32px rgba(0,0,0,.18);
+}
+.nav__inner, .contact__input, .contact__form button, .hero__cta button, .posters__chip,
+.fx-search button, .fx-search input, .fx-heart, .thumbs__grid figure {
+  background-color: rgba(var(--color-bg-rgb), 0.35);
+  background-image: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7);
+  backdrop-filter: blur(18px) saturate(1.7);
+  border: 1px solid rgba(var(--color-ink-rgb), 0.18);
+  box-shadow: var(--glass-edge);
+}
+.nav__inner { border-radius: 999px; background-color: rgba(var(--color-bg-rgb), 0.55); }
+
+/* Big typography */
+.hero__headline, main h2 {
+  font-family: "Anton", var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+}
+main h2 { font-size: clamp(2.75rem, 1.5rem + 6vw, 7rem); }
+
+/* Search lives in the nav */
+#nav-search { display: flex; margin-left: var(--space-xs); }
+.fx-search { position: relative; inset: auto; border: 0; background: none; box-shadow: none; }
+.fx-search button { width: 44px; height: 44px; font-size: 20px; }
+.fx-search input { position: absolute; top: calc(100% + 16px); right: 0; height: 48px; border-radius: 999px; }
+.fx-search.open input { width: min(72vw, 320px); background-color: rgba(var(--color-bg-rgb), 0.9); }
+@media (max-width: 860px) { #nav-search { margin-left: auto; margin-right: var(--space-2xs); } }
+
+/* Maximalism, then Thumbnails */
+.thumbs { margin-top: var(--space-xl); }
+.thumbs__grid { gap: var(--space-lg); }
+.thumbs__grid figure { padding: 12px; border-radius: 24px; }
+.thumbs__grid img { border-radius: 14px; }
+.thumbs__grid figcaption { border: 0; padding: 0 6px 2px; }
+.thumbs__title { border: 0; }
+@media (max-width: 860px) { .fx-search input { right: -70px; } .fx-search.open input { width: min(80vw, 320px); } }
+
+/* Six expertise cards */
+.expertise__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-sm); }
+@media (max-width: 1200px) { .expertise__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .expertise__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Gap between maximalism pieces (the round seal overhangs the poster) */
+.maxi__layout + .maxi__layout { margin-top: clamp(6rem, 12vw, 11rem); }
+
+/* Less empty space around Thumbnails and Expertise */
+.thumbs { padding-block: var(--space-xl); margin-top: 0; }
+.expertise { padding-block: var(--space-xl); }
+.thumbs__title { margin-bottom: var(--space-md); }
+
+/* Six expertise cards */
+.expertise__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-sm); }
+@media (max-width: 1200px) { .expertise__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .expertise__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Gap between maximalism pieces (the round seal overhangs the poster) */
+.maxi__layout + .maxi__layout { margin-top: clamp(6rem, 12vw, 11rem); }
+
+/* Less empty space around Thumbnails and Expertise */
+.thumbs { padding-block: var(--space-xl); margin-top: 0; }
+.expertise { padding-block: var(--space-xl); }
+.thumbs__title { margin-bottom: var(--space-md); }
+.about__panel-image { object-fit: cover; object-position: 50% 20%; }
+.about__panel { aspect-ratio: 1030 / 1124; height: auto; }
+@media (max-width: 640px) { .posters__grid { grid-template-columns: minmax(0, 1fr); } .posters__grid > .posters__item { grid-column: 1 / -1; } }
