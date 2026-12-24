@@ -1,0 +1,190 @@
+.expertise {
+  padding-block: var(--space-section);
+  background: var(--color-bg);
+}
+
+.expertise__heading {
+  margin-bottom: var(--space-lg);
+  align-items: flex-end;
+}
+
+.expertise__heading h2 {
+  font-size: var(--fs-h1);
+}
+
+/* fixed column counts rather than auto-fit: on very wide screens auto-fit
+   opens a 6th empty track and leaves the row looking unbalanced */
+.expertise__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 1200px) {
+  .expertise__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.expertise__cell {
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+
+/* the glow card is the button — sizing and the button reset live here, the
+   spotlight itself comes from components/ui/spotlight-card.css */
+.expertise__card {
+  --backdrop: rgba(var(--color-ink-rgb), 0.035);
+  --border: 2;
+  --size: 180;
+  /* pull the spotlight back toward the site's muted gold instead of a
+     fully saturated neon rim */
+  --saturation: 55;
+  --lightness: 62;
+  --border-light-opacity: 0.35;
+  height: clamp(15rem, 20vw, 19rem);
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: clip;
+}
+
+/* ---- the work still behind the label ------------------------------ */
+.expertise__media {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: clip;
+  z-index: 0;
+  opacity: 0.3;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.expertise__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* scrim so the title stays readable over any still */
+.expertise__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--color-bg) 8%,
+    rgba(var(--color-bg-rgb), 0.82) 38%,
+    rgba(var(--color-bg-rgb), 0.35) 100%
+  );
+}
+
+.expertise__card-top,
+.expertise__card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.expertise__card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.expertise__card-body {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.expertise__index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--color-ink-faint);
+}
+
+.expertise__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-ink);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.expertise__note {
+  font-size: var(--fs-small);
+  color: var(--color-ink-dim);
+  max-width: 26ch;
+}
+
+.expertise__arrow {
+  color: var(--color-ink-faint);
+  display: flex;
+  transform: rotate(-45deg);
+  transition: transform var(--dur-med) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .expertise__cell.is-dim {
+    opacity: 0.4;
+  }
+  .expertise__cell.is-active {
+    transform: translateY(-6px);
+  }
+  .expertise__cell.is-active .expertise__title,
+  .expertise__cell.is-active .expertise__arrow {
+    color: var(--color-accent);
+  }
+  .expertise__cell.is-active .expertise__arrow {
+    transform: rotate(0deg);
+  }
+  .expertise__cell.is-active .expertise__media {
+    opacity: 0.62;
+  }
+  .expertise__cell.is-active .expertise__media img {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expertise__cell.is-active {
+    transform: none;
+  }
+  .expertise__media img {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .expertise__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+  }
+  .expertise__card {
+    height: auto;
+    min-height: 13rem;
+  }
+  /* no hover on touch — show the work a little stronger by default */
+  .expertise__media {
+    opacity: 0.42;
+  }
+}
+
+/* the card ships tuned for the dark ground — soften it on the light theme
+   so the spotlight still reads against cream instead of blowing out */
+:root[data-theme="light"] .expertise__card {
+  --backdrop: rgba(255, 255, 255, 0.55);
+  --backup-border: rgba(var(--color-ink-rgb), 0.12);
+  --saturation: 45;
+  --lightness: 45;
+  --bg-spot-opacity: 0.16;
+  --border-light-opacity: 0.12;
+  box-shadow: 0 1rem 2rem -1.25rem rgba(var(--color-ink-rgb), 0.35);
+}
+
+:root[data-theme="light"] .expertise__media {
+  opacity: 0.38;
+}
